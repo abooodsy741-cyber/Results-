@@ -1,0 +1,2450 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوابة نتائج الامتحانات الإلكترونية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1b263b;
+      --primary-light: #b48a2d;
+      --gold: #c59b27;
+      --gold-bright: #e2b842;
+      --gold-soft: #fdf8eb;
+      --gold-border: #e6cf8b;
+      --accent: #9a6f14;
+      --bg: #faf7f0;
+      --card: #ffffff;
+      --text: #1e242b;
+      --muted: #6b665c;
+      --border: #eadfc6;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #celebrationCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+      display: none;
+    }
+
+    header {
+      background: linear-gradient(135deg, #162032 0%, #24344d 55%, #8c6515 100%);
+      color: #fff;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 3px solid var(--gold-bright);
+      box-shadow: 0 4px 16px rgba(180, 138, 45, 0.18);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: #fff8e1;
+    }
+
+    .brand p {
+      font-size: 0.9rem;
+      color: #f3dc99;
+      margin-top: 0.15rem;
+    }
+
+    .admin-toggle-btn {
+      background: linear-gradient(135deg, rgba(226, 184, 66, 0.22), rgba(180, 138, 45, 0.28));
+      border: 1px solid var(--gold-bright);
+      color: #fff7dc;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .admin-toggle-btn:hover {
+      background: linear-gradient(135deg, rgba(226, 184, 66, 0.38), rgba(180, 138, 45, 0.45));
+      transform: translateY(-1px);
+    }
+
+    main {
+      max-width: 960px;
+      width: 100%;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      flex: 1;
+    }
+
+    .search-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 6px 24px rgba(180, 138, 45, 0.09);
+      border: 1.5px solid var(--gold-border);
+      text-align: center;
+    }
+
+    .search-card h2 {
+      font-size: 1.35rem;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .search-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .search-form {
+      display: flex;
+      gap: 0.75rem;
+      max-width: 540px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+
+    .search-form input {
+      flex: 1;
+      min-width: 210px;
+      padding: 0.85rem 1.1rem;
+      border: 2px solid var(--gold-border);
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-align: center;
+      background: #fffdf8;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-form input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.18);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #c59b27 0%, #9a7216 100%);
+      color: #fff;
+      border: none;
+      padding: 0.85rem 1.6rem;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(154, 114, 22, 0.25);
+      transition: filter 0.2s, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .quick-actions {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .leaderboard-toggle-btn {
+      background: var(--gold-soft);
+      color: var(--accent);
+      border: 1.5px solid var(--gold);
+      padding: 0.6rem 1.3rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .leaderboard-toggle-btn:hover {
+      background: #f5e5b5;
+      transform: translateY(-1px);
+    }
+
+    .alert {
+      margin-top: 1.25rem;
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .alert.error {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid #fecaca;
+    }
+
+    .alert.info {
+      background: var(--gold-soft);
+      color: var(--accent);
+      border: 1px solid var(--gold-border);
+    }
+
+    .leaderboard-card {
+      display: none;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 1.75rem 2rem;
+      margin-top: 1.5rem;
+      box-shadow: 0 6px 24px rgba(180, 138, 45, 0.1);
+      border: 1.5px solid var(--gold-border);
+      animation: cardPop 0.3s ease;
+    }
+
+    .leaderboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 2px solid var(--gold-border);
+    }
+
+    .leaderboard-header h2 {
+      font-size: 1.25rem;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .leaderboard-header span {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .rankings-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .rank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 1.05rem;
+      border-radius: 12px;
+      background: #fffdf8;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .rank-row:hover {
+      transform: translateY(-1px);
+      border-color: var(--gold);
+      box-shadow: 0 4px 12px rgba(180, 138, 45, 0.12);
+    }
+
+    .rank-row.top-1 {
+      background: linear-gradient(135deg, #fff9e0 0%, #fef0be 100%);
+      border: 1.5px solid #e2b842;
+      box-shadow: 0 4px 14px rgba(197, 155, 39, 0.18);
+    }
+
+    .rank-row.top-2 {
+      background: linear-gradient(135deg, #f8fafc 0%, #eef2f6 100%);
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .rank-row.top-3 {
+      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+      border: 1.5px solid #fdba74;
+    }
+
+    .rank-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .rank-badge {
+      min-width: 44px;
+      height: 36px;
+      padding: 0 0.5rem;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.98rem;
+      background: var(--gold-soft);
+      color: var(--accent);
+      border: 1px solid var(--gold-border);
+    }
+
+    .top-1 .rank-badge {
+      background: linear-gradient(135deg, #e2b842, #b48a2d);
+      color: #fff;
+      border: none;
+      font-size: 1.1rem;
+    }
+
+    .top-2 .rank-badge {
+      background: linear-gradient(135deg, #94a3b8, #64748b);
+      color: #fff;
+      border: none;
+      font-size: 1.05rem;
+    }
+
+    .top-3 .rank-badge {
+      background: linear-gradient(135deg, #fb923c, #c2410c);
+      color: #fff;
+      border: none;
+      font-size: 1.05rem;
+    }
+
+    .rank-student-info strong {
+      font-size: 1.02rem;
+      color: var(--primary);
+      display: block;
+    }
+
+    .rank-student-info small {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .rank-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .rank-score {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .rank-pct {
+      background: #fff;
+      color: var(--accent);
+      border: 1.5px solid var(--gold-border);
+      padding: 0.25rem 0.7rem;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+
+    .cert-issue-btn {
+      background: linear-gradient(135deg, #1b263b 0%, #2c3e5e 100%);
+      color: #ffe999;
+      border: 1px solid var(--gold);
+      padding: 0.35rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(27, 38, 59, 0.18);
+      transition: transform 0.15s, filter 0.15s;
+    }
+
+    .cert-issue-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .cert-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+
+    .cert-modal-overlay.open {
+      display: flex;
+    }
+
+    .cert-modal-wrapper {
+      background: #fff;
+      border-radius: 18px;
+      padding: 1.25rem;
+      max-width: 820px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      animation: cardPop 0.3s ease;
+    }
+
+    .cert-modal-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .cert-modal-actions span {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.98rem;
+    }
+
+    .cert-btns {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .certificate-sheet {
+      position: relative;
+      background: radial-gradient(circle at top, #fffdf7 0%, #fcf5e1 65%, #f7ebd0 100%);
+      border: 6px double #b48a2d;
+      outline: 2px solid #e2b842;
+      outline-offset: -12px;
+      border-radius: 12px;
+      padding: 2.5rem 2.25rem;
+      text-align: center;
+      color: #1b263b;
+      overflow: hidden;
+    }
+
+    .certificate-sheet > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cert-watermark-medal {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 0 !important;
+    }
+
+    .cert-center-header {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #8c6515;
+      margin-bottom: 0.25rem;
+    }
+
+    .cert-session-sub {
+      font-size: 0.88rem;
+      color: #6b665c;
+      font-weight: 600;
+      margin-bottom: 1.15rem;
+    }
+
+    .cert-main-title {
+      display: inline-block;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #162032;
+      padding: 0.25rem 2rem;
+      border-top: 2px solid #c59b27;
+      border-bottom: 2px solid #c59b27;
+      margin-bottom: 1rem;
+      letter-spacing: -0.3px;
+    }
+
+    .cert-rank-ribbon {
+      display: inline-block;
+      background: linear-gradient(135deg, #c59b27 0%, #9a7216 100%);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 0.35rem 1.35rem;
+      border-radius: 999px;
+      margin-bottom: 1.15rem;
+      box-shadow: 0 4px 12px rgba(154, 114, 22, 0.25);
+    }
+
+    .cert-body-intro {
+      font-size: 1.02rem;
+      color: #334155;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+
+    .cert-student-name {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #9a6f14;
+      margin: 0.35rem 0 0.75rem;
+      text-decoration: underline;
+      text-decoration-color: rgba(197, 155, 39, 0.45);
+      text-underline-offset: 8px;
+    }
+
+    .cert-body-text {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: #1e293b;
+      max-width: 630px;
+      margin: 0 auto 1.35rem;
+      font-weight: 600;
+    }
+
+    .cert-stats-pill {
+      display: inline-flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid #e2b842;
+      border-radius: 10px;
+      padding: 0.55rem 1.35rem;
+      margin-bottom: 1.75rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #1b263b;
+    }
+
+    .cert-stats-pill strong {
+      color: #9a6f14;
+    }
+
+    .cert-footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 1rem;
+      padding: 0 1rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .cert-date-box, .cert-sign-box {
+      text-align: center;
+      min-width: 180px;
+    }
+
+    .cert-date-box span, .cert-sign-box span {
+      display: block;
+      font-size: 0.85rem;
+      color: #6b665c;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .cert-date-box strong, .cert-sign-box strong {
+      font-size: 1.02rem;
+      color: #162032;
+      font-weight: 800;
+    }
+
+    .cert-seal {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: 2.5px dashed #b48a2d;
+      background: rgba(226, 184, 66, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #8c6515;
+      line-height: 1.3;
+      transform: rotate(-8deg);
+    }
+
+    .result-card {
+      display: none;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-top: 1.75rem;
+      box-shadow: 0 8px 28px rgba(180, 138, 45, 0.12);
+      border: 2px solid var(--gold-border);
+      animation: cardPop 0.35s ease;
+    }
+
+    @keyframes cardPop {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .message-banner {
+      display: none;
+      border-radius: 14px;
+      padding: 1.05rem 1.25rem;
+      margin-bottom: 1.35rem;
+      align-items: center;
+      gap: 0.95rem;
+      animation: cardPop 0.35s ease;
+    }
+
+    .message-banner.congrats {
+      display: flex;
+      background: linear-gradient(135deg, #fff9e6 0%, #fff0c2 55%, #ffe6eb 100%);
+      border: 1.5px solid #e2b842;
+      color: #6b4400;
+      box-shadow: 0 6px 18px rgba(225, 29, 72, 0.12);
+    }
+
+    .message-banner.sympathy {
+      display: flex;
+      background: linear-gradient(135deg, #f8fafc 0%, #eef2f7 100%);
+      border: 1.5px solid #cbd5e1;
+      color: #334155;
+      box-shadow: 0 6px 18px rgba(30, 41, 59, 0.08);
+    }
+
+    .banner-icon {
+      font-size: 2.1rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .banner-content h4 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 0.2rem;
+    }
+
+    .message-banner.congrats .banner-content h4 {
+      color: #be123c;
+    }
+
+    .message-banner.sympathy .banner-content h4 {
+      color: #1e293b;
+    }
+
+    .banner-content p {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--gold-border);
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .student-meta h3 {
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .meta-tags {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .meta-tags span strong {
+      color: var(--accent);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.5rem;
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--gold-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.92rem;
+      border-bottom: 2px solid var(--gold-border);
+    }
+
+    td {
+      font-size: 0.98rem;
+    }
+
+    .mark-cell {
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .mark-pass {
+      color: var(--text);
+    }
+
+    .mark-fail {
+      color: var(--danger-text);
+    }
+
+    .sub-status-pass {
+      color: var(--success-text);
+      font-weight: 700;
+    }
+
+    .sub-status-fail {
+      color: var(--danger-text);
+      font-weight: 700;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      background: linear-gradient(135deg, #fdf9ee 0%, #f9f0d7 100%);
+      padding: 1.25rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--gold-border);
+    }
+
+    .summary-box {
+      text-align: center;
+      padding: 0.5rem;
+    }
+
+    .summary-box .label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .summary-box .value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .remedial-section {
+      margin-top: 1.5rem;
+      background: #fffdf8;
+      border: 1.5px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 1.35rem;
+    }
+
+    .remedial-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .remedial-top h4 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .remedial-badge {
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .remedial-badge.urgent {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid #fecaca;
+    }
+
+    .remedial-badge.reinforce {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid #fde68a;
+    }
+
+    .remedial-badge.good {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid #bbf7d0;
+    }
+
+    .remedial-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .remedial-item-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--danger-text);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+    }
+
+    .remedial-item-card.warn {
+      border-right-color: var(--warn-text);
+    }
+
+    .remedial-item-card.good {
+      border-right-color: var(--success-text);
+    }
+
+    .remedial-item-card strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .remedial-item-card .detail {
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .remedial-item-card .advice {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--danger-text);
+    }
+
+    .remedial-item-card.warn .advice {
+      color: var(--warn-text);
+    }
+
+    .remedial-item-card.good .advice {
+      color: var(--success-text);
+    }
+
+    .remedial-plan {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.9rem;
+    }
+
+    .remedial-plan strong {
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .remedial-plan ul {
+      padding-right: 1.25rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .remedial-plan li {
+      margin-bottom: 0.25rem;
+    }
+
+    .result-actions {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+    }
+
+    .btn-outline {
+      background: #fff;
+      border: 1.5px solid var(--gold);
+      color: var(--accent);
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-outline:hover {
+      background: var(--gold-soft);
+    }
+
+    .print-footer {
+      display: none;
+      margin-top: 2rem;
+      justify-content: center;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+
+    .admin-panel {
+      display: none;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-top: 1.75rem;
+      border: 2px solid var(--gold);
+      box-shadow: 0 6px 24px rgba(180, 138, 45, 0.12);
+    }
+
+    .admin-panel h2 {
+      color: var(--accent);
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+
+    .admin-section {
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .admin-section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .admin-section h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.85rem;
+      color: var(--text);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .field label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .field input {
+      padding: 0.6rem 0.8rem;
+      border: 1.5px solid var(--gold-border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fffdf8;
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .bulk-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      margin-top: 0.75rem;
+    }
+
+    .helper-text {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      line-height: 1.6;
+    }
+
+    .student-list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.65rem 0.9rem;
+      background: var(--gold-soft);
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+      border: 1px solid var(--gold-border);
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .btn-sm {
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-edit {
+      background: #fef0c7;
+      color: #855e0e;
+      border: 1px solid var(--gold-border);
+    }
+
+    .btn-delete {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media print {
+      header, .search-card, .leaderboard-card, .admin-panel, .result-actions, footer, #celebrationCanvas, .message-banner {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+      }
+      main {
+        margin: 0;
+        padding: 0;
+      }
+      .result-card {
+        display: block !important;
+        box-shadow: none;
+        border: 2px solid #9a7216;
+        margin: 0;
+        animation: none;
+      }
+      .print-footer {
+        display: flex;
+      }
+
+      body.printing-certificate main {
+        display: none !important;
+      }
+      body.printing-certificate .cert-modal-overlay {
+        position: static !important;
+        display: block !important;
+        background: #fff !important;
+        padding: 0 !important;
+      }
+      body.printing-certificate .cert-modal-wrapper {
+        box-shadow: none !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      body.printing-certificate .cert-modal-actions {
+        display: none !important;
+      }
+      body.printing-certificate .certificate-sheet {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      body.printing-certificate .cert-watermark-medal {
+        opacity: 0.09 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="celebrationCanvas"></canvas>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1 id="centerTitleDisplay">تاسعي الجميل // م.عبدالوهاب مشمشتين</h1>
+        <p id="examSessionDisplay">نتائج امتحانات شهادة التعليم الأساسي (الصف التاسع) - المذاكرات الأولى</p>
+      </div>
+      <button type="button" class="admin-toggle-btn" id="toggleAdminBtn">⚙️ لوحة الإدارة</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="search-card">
+      <h2>الاستعلام عن النتيجة الامتحانية</h2>
+      <p>أدخل الرقم الامتحاني الخاص بالطالب لعرض كشف العلامات والمجموع والمعدل المئوي</p>
+
+      <form class="search-form" id="searchForm">
+        <input type="text" id="examNumberInput" placeholder="أدخل الرقم الامتحاني" required />
+        <button type="submit" class="btn-primary">عرض النتيجة يا حلوو</button>
+      </form>
+
+      <div class="quick-actions">
+        <div class="action-row">
+          <button type="button" class="leaderboard-toggle-btn" id="toggleLeaderboardBtn">🏆 عرض ترتيب الأوائل</button>
+        </div>
+      </div>
+
+      <div class="alert" id="alertBox"></div>
+    </section>
+
+    <section class="leaderboard-card" id="leaderboardCard">
+      <div class="leaderboard-header">
+        <h2>🏆 ترتيب الطلاب حسب الأوائل</h2>
+        <span>مرتب تنازلياً حسب المعدل — انقر على أي طالب لعرض نتيجته</span>
+      </div>
+      <div class="rankings-list" id="rankingsListContainer"></div>
+    </section>
+
+    <section class="result-card" id="resultCard">
+      <div class="message-banner" id="outcomeBanner">
+        <div class="banner-icon" id="bannerIcon">💖</div>
+        <div class="banner-content">
+          <h4 id="bannerTitle">عنوان الرسالة</h4>
+          <p id="bannerText">نص الرسالة</p>
+        </div>
+      </div>
+
+      <div class="result-header">
+        <div class="student-meta">
+          <h3 id="resStudentName">اسم الطالب</h3>
+          <div class="meta-tags">
+            <span>الرقم الامتحاني: <strong id="resExamNumber">-</strong></span>
+            <span>الصف: <strong id="resGrade">التاسع الأساسي</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>المادة الدراسية</th>
+            <th>العلامة العظمى</th>
+            <th>حد النجاح</th>
+            <th>علامة الطالب</th>
+            <th>حالة المادة</th>
+          </tr>
+        </thead>
+        <tbody id="marksTableBody"></tbody>
+      </table>
+
+      <div class="summary-grid">
+        <div class="summary-box">
+          <div class="label">المجموع الكلي</div>
+          <div class="value" id="resTotal">0 / 2600</div>
+        </div>
+        <div class="summary-box">
+          <div class="label">المعدل المئوي</div>
+          <div class="value" id="resPercentage">0%</div>
+        </div>
+        <div class="summary-box">
+          <div class="label">التقدير العام</div>
+          <div class="value" id="resGradeLabel">-</div>
+        </div>
+      </div>
+
+      <div class="remedial-section" id="remedialSection"></div>
+
+      <div class="print-footer">
+        <span>المعلم عبدالوهاب مشمشتين</span>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="btn-outline" onclick="window.print()">🖨️ طباعة كشف العلامات / PDF</button>
+      </div>
+    </section>
+
+    <section class="admin-panel" id="adminPanel">
+      <h2>⚙️ لوحة إدارة النتائج والإعدادات</h2>
+
+      <div class="admin-section">
+        <h3>1. إعدادات المركز والربط بـ Google Sheets</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label>اسم المركز التعليمي</label>
+            <input type="text" id="settingCenterName" />
+          </div>
+          <div class="field">
+            <label>عنوان الدورة الامتحانية</label>
+            <input type="text" id="settingExamSession" />
+          </div>
+          <div class="field">
+            <label>رابط Google Sheets المنشور (CSV)</label>
+            <input type="url" id="settingSheetCsvUrl" placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv" />
+          </div>
+        </div>
+        <div class="bulk-toolbar">
+          <button type="button" class="btn-primary" id="saveSettingsBtn">حفظ الإعدادات</button>
+          <button type="button" class="btn-outline" id="syncSheetBtn">🔄 مزامنة الآن من Google Sheets</button>
+        </div>
+        <p class="helper-text" id="sheetSyncStatus">الحالة: لم يتم ضبط رابط Google Sheets بعد (يعمل على البيانات الافتراضية المدمجة).</p>
+      </div>
+
+      <div class="admin-section">
+        <h3>2. إضافة أو تعديل علامات طالب</h3>
+        <form id="studentForm">
+          <div class="form-grid" style="margin-bottom: 1rem;">
+            <div class="field">
+              <label>الرقم الامتحاني *</label>
+              <input type="text" id="inpExamNum" required placeholder="مثال: 10" />
+            </div>
+            <div class="field">
+              <label>اسم الطالب الثلاثي *</label>
+              <input type="text" id="inpStudentName" required placeholder="مثال: كريم سامر العلي" />
+            </div>
+            <div class="field">
+              <label>الصف / الدورة</label>
+              <input type="text" id="inpGrade" value="التاسع الأساسي" />
+            </div>
+          </div>
+
+          <div class="form-grid" id="subjectsInputsGrid" style="margin-bottom: 1rem;"></div>
+
+          <button type="submit" class="btn-primary">💾 حفظ بيانات الطالب</button>
+          <button type="button" class="btn-outline" id="clearFormBtn" style="margin-right: 0.5rem;">تفريغ الحقول</button>
+          <button type="button" class="btn-outline" id="resetDataBtn" style="margin-right: 0.5rem;">استعادة البيانات الافتراضية</button>
+        </form>
+
+        <div class="bulk-toolbar">
+          <button type="button" class="btn-outline" id="downloadCsvTemplateBtn">📥 تحميل قالب CSV (للإكسل / Sheets)</button>
+          <button type="button" class="btn-outline" id="exportCsvBtn">📤 تصدير الطلاب CSV</button>
+          <label class="btn-outline" style="cursor:pointer;">
+            📂 استيراد ملف CSV
+            <input type="file" id="importCsvInput" accept=".csv,text/csv" style="display:none;" />
+          </label>
+          <button type="button" class="btn-outline" id="exportJsonBtn">💾 حفظ نسخة JSON</button>
+        </div>
+      </div>
+
+      <div class="admin-section">
+        <h3>3. قائمة الطلاب المسجلين (<span id="studentsCount">0</span>)</h3>
+        <div id="studentsListContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="cert-modal-overlay" id="certificateModal">
+    <div class="cert-modal-wrapper">
+      <div class="cert-modal-actions">
+        <span>🏅 معاينة شهادة التكريم</span>
+        <div class="cert-btns">
+          <button type="button" class="btn-primary" id="printCertificateBtn" style="padding: 0.5rem 1.1rem; font-size: 0.9rem;">🖨️ طباعة الشهادة / PDF</button>
+          <button type="button" class="btn-outline" id="closeCertificateBtn">✖ إغلاق</button>
+        </div>
+      </div>
+
+      <div class="certificate-sheet" id="certificateSheet">
+        <svg class="cert-watermark-medal" viewBox="0 0 120 120" aria-hidden="true">
+          <polygon points="32,8 54,8 60,42 38,42" fill="#c59b27" />
+          <polygon points="88,8 66,8 60,42 82,42" fill="#9a6f14" />
+          <circle cx="60" cy="74" r="28" fill="#e2b842" stroke="#9a6f14" stroke-width="4" />
+          <circle cx="60" cy="74" r="20" fill="none" stroke="#fff8e1" stroke-width="2" />
+        </svg>
+
+        <div class="cert-center-header" id="certCenterName">تاسعي الجميل // م.عبدالوهاب مشمشتين</div>
+        <div class="cert-session-sub" id="certSessionName">نتائج امتحانات شهادة التعليم الأساسي (الصف التاسع) - المذاكرات الأولى</div>
+
+        <div class="cert-main-title">شهادة تفوّق وتكريم</div>
+        <br />
+        <div class="cert-rank-ribbon" id="certRankBadge">المركز الأول على الدورة</div>
+
+        <p class="cert-body-intro">يسرّ إدارة الدورة أن تتقدّم بأسمى آيات التهنئة والتبريك إلى الطالب المتفوّق:</p>
+        <div class="cert-student-name" id="certStudentName">اسم الطالب</div>
+
+        <p class="cert-body-text">
+          وذلك تقديراً لجدّه واجتهاده وتفوّقه الدراسي المتميّز وحصوله على مرتبة متقدّمة ضمن قائمة الأوائل في اختبارات الصف التاسع الأساسي، سائلين المولى عزّ وجلّ له دوام التوفيق والنجاح والتألّق.
+        </p>
+
+        <div class="cert-stats-pill">
+          <span>الرقم الامتحاني: <strong id="certExamNum">-</strong></span>
+          <span>المجموع الكلي: <strong id="certTotalScore">0 / 2600</strong></span>
+          <span>المعدل المئوي: <strong id="certPercentage">0%</strong></span>
+        </div>
+
+        <div class="cert-footer-row">
+          <div class="cert-date-box">
+            <span>تاريخ الإصدار</span>
+            <strong id="certIssueDate">-</strong>
+          </div>
+          <div class="cert-seal">تاسعي<br />الجميل<br />★</div>
+          <div class="cert-sign-box">
+            <span>توقيع المعلم المشرف</span>
+            <strong>المعلم عبدالوهاب مشمشتين</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    جميع الحقوق محفوظة &copy; <span id="footerCenterName">تاسعي الجميل // م.عبدالوهاب مشمشتين</span>
+  </footer>
+
+  <script>
+    const SUBJECTS = [
+      { id: 'arabic', name: 'اللغة العربية', max: 600, passRatio: 0.50 },
+      { id: 'science', name: 'العلوم العامة', max: 400, passRatio: 0.40 },
+      { id: 'english', name: 'اللغة الإنكليزية', max: 400, passRatio: 0.40 },
+      { id: 'social', name: 'الاجتماعيات', max: 600, passRatio: 0.40 },
+      { id: 'math', name: 'الرياضيات', max: 600, passRatio: 0.40 }
+    ];
+
+    const STORAGE_KEY = 'edu_center_results_v14';
+    const SETTINGS_KEY = 'edu_center_settings_v14';
+    const LEADERBOARD_PASS = 'Abd123';
+
+    const DEFAULT_SETTINGS = {
+      centerName: 'تاسعي الجميل // م.عبدالوهاب مشمشتين',
+      examSession: 'نتائج امتحانات شهادة التعليم الأساسي (الصف التاسع) - المذاكرات الأولى',
+      sheetCsvUrl: '',
+      adminPin: '2026'
+    };
+
+    const DEFAULT_STUDENTS = [
+      { examNumber: '440440', name: 'حمزة سعدية', grade: 'التاسع الأساسي', marks: { arabic: 595, science: 395, english: 320, social: 518, math: 475 } },
+      { examNumber: '55055', name: 'محمد الأقدر', grade: 'التاسع الأساسي', marks: { arabic: 570, science: 311, english: 320, social: 550, math: 548 } },
+      { examNumber: '33033', name: 'حمزة حيدر', grade: 'التاسع الأساسي', marks: { arabic: 565, science: 310, english: 200, social: 535, math: 586 } },
+      { examNumber: '81818', name: 'محمد خير يحيى', grade: 'التاسع الأساسي', marks: { arabic: 348, science: 269, english: 120, social: 395, math: 205 } },
+      { examNumber: '50503', name: 'زيد العتر', grade: 'التاسع الأساسي', marks: { arabic: 490, science: 230, english: 120, social: 308, math: 148 } },
+      { examNumber: '302020', name: 'أيهم السقا', grade: 'التاسع الأساسي', marks: { arabic: 270, science: 202, english: 160, social: 395, math: 88 } },
+      { examNumber: '758895', name: 'محمد حمودة', grade: 'التاسع الأساسي', marks: { arabic: 265, science: 161, english: 60, social: 200, math: 50 } },
+      { examNumber: '94565', name: 'وسام السقا', grade: 'التاسع الأساسي', marks: { arabic: 130, science: 113, english: 160, social: 159, math: 0 } },
+      { examNumber: '212321', name: 'جاد المصري', grade: 'التاسع الأساسي', marks: { arabic: 350, science: 30, english: 0, social: 190, math: 20 } }
+    ];
+
+    let students = [];
+    let settings = { ...DEFAULT_SETTINGS };
+    let isAdminUnlocked = false;
+    let isLeaderboardUnlocked = false;
+    let effectAnimId = null;
+
+    function drawAttractiveHeart(ctx, cx, cy, size, rot = 0) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rot);
+
+      const topH = size * 0.32;
+      const w = size * 0.56;
+      const h = size;
+
+      ctx.beginPath();
+      ctx.moveTo(0, topH);
+      ctx.bezierCurveTo(0, -topH * 0.65, -w, -topH * 0.65, -w, topH);
+      ctx.bezierCurveTo(-w, h * 0.62, -w * 0.25, h * 0.85, 0, h);
+      ctx.bezierCurveTo(w * 0.25, h * 0.85, w, h * 0.62, w, topH);
+      ctx.bezierCurveTo(w, -topH * 0.65, 0, -topH * 0.65, 0, topH);
+      ctx.closePath();
+
+      const bodyGrad = ctx.createRadialGradient(-w * 0.28, topH * 0.2, size * 0.05, 0, h * 0.45, h);
+      bodyGrad.addColorStop(0, '#ff758f');
+      bodyGrad.addColorStop(0.35, '#ff1e42');
+      bodyGrad.addColorStop(0.78, '#c91234');
+      bodyGrad.addColorStop(1, '#7a061c');
+
+      ctx.fillStyle = bodyGrad;
+      ctx.fill();
+
+      ctx.lineWidth = Math.max(1.5, size * 0.024);
+      ctx.strokeStyle = 'rgba(255, 224, 232, 0.85)';
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.ellipse(-w * 0.42, topH * 0.45, w * 0.22, topH * 0.36, -0.55, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(-w * 0.22, topH * 0.15, Math.max(1.5, size * 0.03), 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawSadFace(ctx, cx, cy, radius, elapsed) {
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      const bob = Math.sin(elapsed * 0.004) * 6;
+      ctx.translate(0, bob);
+
+      ctx.shadowColor = 'rgba(30, 41, 59, 0.28)';
+      ctx.shadowBlur = 24;
+
+      const faceGrad = ctx.createRadialGradient(-radius * 0.25, -radius * 0.25, radius * 0.1, 0, 0, radius);
+      faceGrad.addColorStop(0, '#fde68a');
+      faceGrad.addColorStop(0.7, '#f59e0b');
+      faceGrad.addColorStop(1, '#d97706');
+
+      ctx.beginPath();
+      ctx.arc(0, 0, radius, 0, Math.PI * 2);
+      ctx.fillStyle = faceGrad;
+      ctx.fill();
+
+      ctx.shadowBlur = 0;
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#b45309';
+      ctx.stroke();
+
+      ctx.strokeStyle = '#451a03';
+      ctx.lineWidth = Math.max(3, radius * 0.055);
+      ctx.lineCap = 'round';
+
+      ctx.beginPath();
+      ctx.moveTo(-radius * 0.52, -radius * 0.25);
+      ctx.lineTo(-radius * 0.18, -radius * 0.44);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(radius * 0.52, -radius * 0.25);
+      ctx.lineTo(radius * 0.18, -radius * 0.44);
+      ctx.stroke();
+
+      ctx.fillStyle = '#291507';
+      ctx.beginPath();
+      ctx.arc(-radius * 0.34, -radius * 0.12, radius * 0.095, 0, Math.PI * 2);
+      ctx.arc(radius * 0.34, -radius * 0.12, radius * 0.095, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(-radius * 0.37, -radius * 0.15, radius * 0.032, 0, Math.PI * 2);
+      ctx.arc(radius * 0.31, -radius * 0.15, radius * 0.032, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#291507';
+      ctx.lineWidth = Math.max(3.5, radius * 0.06);
+      ctx.beginPath();
+      ctx.arc(0, radius * 0.56, radius * 0.36, Math.PI * 1.16, Math.PI * 1.84);
+      ctx.stroke();
+
+      const tearCycle = (elapsed % 1500) / 1500;
+      const tearY = radius * 0.02 + tearCycle * radius * 0.48;
+      const tearAlpha = tearCycle > 0.75 ? Math.max(0, (1 - tearCycle) / 0.25) : 1;
+
+      ctx.save();
+      ctx.globalAlpha = tearAlpha;
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath();
+      ctx.moveTo(-radius * 0.44, tearY - radius * 0.12);
+      ctx.quadraticCurveTo(-radius * 0.54, tearY + radius * 0.02, -radius * 0.44, tearY + radius * 0.1);
+      ctx.quadraticCurveTo(-radius * 0.34, tearY + radius * 0.02, -radius * 0.44, tearY - radius * 0.12);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.restore();
+    }
+
+    function triggerSuccessEffect() {
+      const canvas = document.getElementById('celebrationCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      if (effectAnimId) {
+        cancelAnimationFrame(effectAnimId);
+        effectAnimId = null;
+      }
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      canvas.style.display = 'block';
+
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2 - 25;
+
+      const confettiColors = ['#e2b842', '#ff1e42', '#10b981', '#3b82f6', '#f59e0b', '#ec4899', '#a855f7'];
+      const confetti = Array.from({ length: 140 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * canvas.height * 0.65,
+        w: 7 + Math.random() * 8,
+        h: 5 + Math.random() * 6,
+        color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+        vx: (Math.random() - 0.5) * 3.5,
+        vy: 2.6 + Math.random() * 4.2,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.16,
+        sway: Math.random() * Math.PI * 2
+      }));
+
+      const burstHearts = Array.from({ length: 64 }, (_, i) => {
+        const angle = (Math.PI * 2 * i) / 64 + (Math.random() - 0.5) * 0.22;
+        const speed = 3.5 + Math.random() * 9;
+        return {
+          x: cx,
+          y: cy + 20,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.8,
+          gravity: 0.15 + Math.random() * 0.08,
+          size: 16 + Math.random() * 22,
+          rot: (Math.random() - 0.5) * 0.75,
+          vRot: (Math.random() - 0.5) * 0.09,
+          alpha: 1,
+          decay: 0.01 + Math.random() * 0.007
+        };
+      });
+
+      const sparks = Array.from({ length: 50 }, () => {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 3 + Math.random() * 10;
+        return {
+          x: cx,
+          y: cy + 20,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          r: 3 + Math.random() * 4.5,
+          color: Math.random() < 0.55 ? '#ff2a55' : '#e2b842',
+          alpha: 1,
+          decay: 0.015 + Math.random() * 0.012
+        };
+      });
+
+      const startTime = performance.now();
+      const burstAt = 750;
+      const totalDuration = 4300;
+
+      function frame(now) {
+        const elapsed = now - startTime;
+        const globalAlpha = elapsed > totalDuration - 800 ? Math.max(0, (totalDuration - elapsed) / 800) : 1;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.save();
+        ctx.globalAlpha = globalAlpha;
+
+        confetti.forEach(p => {
+          p.sway += 0.06;
+          p.x += p.vx + Math.sin(p.sway) * 0.85;
+          p.y += p.vy;
+          p.rot += p.vRot;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+
+        if (elapsed < burstAt) {
+          const progress = elapsed / burstAt;
+          const heartbeat = 1 + Math.abs(Math.sin(progress * Math.PI * 3.5)) * 0.18;
+          const heartSize = (96 + progress * 56) * heartbeat;
+          const heartAlpha = progress > 0.84 ? Math.max(0, (1 - progress) / 0.16) : 1;
+
+          ctx.save();
+          ctx.globalAlpha = globalAlpha * heartAlpha;
+          ctx.shadowColor = 'rgba(255, 30, 66, 0.75)';
+          ctx.shadowBlur = 38;
+          drawAttractiveHeart(ctx, cx, cy - heartSize * 0.32, heartSize, Math.sin(progress * Math.PI * 4) * 0.05);
+          ctx.restore();
+        } else {
+          const burstAge = elapsed - burstAt;
+          if (burstAge < 550) {
+            const waveProgress = burstAge / 550;
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(cx, cy + 20, 28 + waveProgress * 200, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(255, 30, 66, ${(1 - waveProgress) * 0.75})`;
+            ctx.lineWidth = 6 * (1 - waveProgress);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          burstHearts.forEach(h => {
+            h.x += h.vx;
+            h.y += h.vy;
+            h.vy += h.gravity;
+            h.vx *= 0.99;
+            h.rot += h.vRot;
+            h.alpha = Math.max(0, h.alpha - h.decay);
+
+            if (h.alpha > 0) {
+              ctx.save();
+              ctx.globalAlpha = globalAlpha * h.alpha;
+              drawAttractiveHeart(ctx, h.x, h.y, h.size, h.rot);
+              ctx.restore();
+            }
+          });
+
+          sparks.forEach(s => {
+            s.x += s.vx;
+            s.y += s.vy;
+            s.vx *= 0.96;
+            s.vy *= 0.96;
+            s.alpha = Math.max(0, s.alpha - s.decay);
+
+            if (s.alpha > 0) {
+              ctx.save();
+              ctx.globalAlpha = globalAlpha * s.alpha;
+              ctx.beginPath();
+              ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+              ctx.fillStyle = s.color;
+              ctx.fill();
+              ctx.restore();
+            }
+          });
+        }
+
+        ctx.restore();
+
+        if (elapsed < totalDuration) {
+          effectAnimId = requestAnimationFrame(frame);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          canvas.style.display = 'none';
+          effectAnimId = null;
+        }
+      }
+
+      effectAnimId = requestAnimationFrame(frame);
+    }
+
+    function triggerSadEffect() {
+      const canvas = document.getElementById('celebrationCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      if (effectAnimId) {
+        cancelAnimationFrame(effectAnimId);
+        effectAnimId = null;
+      }
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      canvas.style.display = 'block';
+
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2 - 20;
+
+      const raindrops = Array.from({ length: 48 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * canvas.height,
+        len: 10 + Math.random() * 12,
+        speed: 3.5 + Math.random() * 3.5,
+        wind: -0.5 + Math.random() * 1
+      }));
+
+      const startTime = performance.now();
+      const totalDuration = 3800;
+
+      function frame(now) {
+        const elapsed = now - startTime;
+        const alpha = elapsed > totalDuration - 800 ? Math.max(0, (totalDuration - elapsed) / 800) : 1;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        ctx.strokeStyle = 'rgba(100, 149, 237, 0.35)';
+        ctx.lineWidth = 2;
+        ctx.lineCap = 'round';
+        raindrops.forEach(d => {
+          d.x += d.wind;
+          d.y += d.speed;
+          if (d.y > canvas.height + 20) {
+            d.y = -20;
+            d.x = Math.random() * canvas.width;
+          }
+          ctx.beginPath();
+          ctx.moveTo(d.x, d.y);
+          ctx.lineTo(d.x + d.wind * 2, d.y + d.len);
+          ctx.stroke();
+        });
+
+        const faceRadius = Math.min(82, Math.max(58, canvas.width * 0.08));
+        drawSadFace(ctx, cx, cy, faceRadius, elapsed);
+
+        ctx.restore();
+
+        if (elapsed < totalDuration) {
+          effectAnimId = requestAnimationFrame(frame);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          canvas.style.display = 'none';
+          effectAnimId = null;
+        }
+      }
+
+      effectAnimId = requestAnimationFrame(frame);
+    }
+
+    function stopEffect() {
+      if (effectAnimId) {
+        cancelAnimationFrame(effectAnimId);
+        effectAnimId = null;
+      }
+      const canvas = document.getElementById('celebrationCanvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        canvas.style.display = 'none';
+      }
+    }
+
+    function computeTotals(student) {
+      let totalScore = 0;
+      let totalMax = 0;
+
+      SUBJECTS.forEach(sub => {
+        const mark = Number(student.marks[sub.id] ?? 0);
+        totalScore += mark;
+        totalMax += sub.max;
+      });
+
+      const pctNum = totalMax > 0 ? (totalScore / totalMax) * 100 : 0;
+      return { totalScore, totalMax, pctNum };
+    }
+
+    function analyzeRemedialSubjects(student) {
+      const urgent = [];
+      const reinforce = [];
+      const strong = [];
+
+      SUBJECTS.forEach(sub => {
+        const mark = Number(student.marks[sub.id] ?? 0);
+        const minPass = Math.round(sub.max * sub.passRatio);
+        const nearPassCeiling = minPass + (sub.max * 0.10);
+
+        if (mark < minPass) {
+          const deficit = +(minPass - mark).toFixed(1);
+          urgent.push({ ...sub, mark, minPass, deficit });
+        } else if (mark <= nearPassCeiling) {
+          const surplus = +(mark - minPass).toFixed(1);
+          reinforce.push({ ...sub, mark, minPass, surplus });
+        } else {
+          strong.push({ ...sub, mark, minPass });
+        }
+      });
+
+      urgent.sort((a, b) => b.deficit - a.deficit);
+      reinforce.sort((a, b) => a.surplus - b.surplus);
+
+      return { urgent, reinforce, strong };
+    }
+
+    function renderRemedialSection(student) {
+      const container = document.getElementById('remedialSection');
+      if (!container) return;
+
+      const { urgent, reinforce, strong } = analyzeRemedialSubjects(student);
+
+      let badgeClass = 'good';
+      let badgeText = 'أداء مستقر وممتاز';
+      if (urgent.length > 0) {
+        badgeClass = 'urgent';
+        badgeText = `تدارك مطلوب في ${urgent.length} مادة`;
+      } else if (reinforce.length > 0) {
+        badgeClass = 'reinforce';
+        badgeText = `ناجح — تقوية في ${reinforce.length} مادة`;
+      }
+
+      let cardsHtml = '';
+
+      urgent.forEach((item, index) => {
+        cardsHtml += `
+          <div class="remedial-item-card">
+            <strong>#${index + 1} ${item.name} (${item.mark} / ${item.max})</strong>
+            <div class="detail">حد النجاح: ${item.minPass} • <strong>ينقصك ${item.deficit} علامة للنجاح</strong></div>
+            <div class="advice">أولوية قصوى: مراجعة الأساسيات وحل تمارين التدارك والدورات.</div>
+          </div>
+        `;
+      });
+
+      reinforce.forEach(item => {
+        cardsHtml += `
+          <div class="remedial-item-card warn">
+            <strong>${item.name} (${item.mark} / ${item.max})</strong>
+            <div class="detail">فوق حد النجاح بـ ${item.surplus} علامة فقط (منطقة حساسة)</div>
+            <div class="advice">أولوية متوسطة: تثبيت القواعد وحل أسئلة امتحانية لرفع الأمان.</div>
+          </div>
+        `;
+      });
+
+      if (urgent.length === 0 && reinforce.length === 0) {
+        cardsHtml = `
+          <div class="remedial-item-card good" style="grid-column: 1 / -1;">
+            <strong>جميع المواد متجاوزة لحد النجاح بأريحية</strong>
+            <div class="detail">لا توجد مواد تحتاج إلى تدارك عاجل في هذه المذاكرة.</div>
+            <div class="advice">استمر على هذا المستوى واستهدف العلامات العالية في المواد القوية.</div>
+          </div>
+        `;
+      }
+
+      const planItems = [];
+      if (urgent.length > 0) {
+        const orderText = urgent.map(u => u.name).join('، ثم ');
+        planItems.push(`ابدأ التدارك حسب الأولوية من الأكبر عجزاً: ${orderText}.`);
+        planItems.push(`خصص جلسات مراجعة مركزة للوحدات التي فقدت فيها علامات، ثم اختبر نفسك بنموذج قصير.`);
+      }
+      if (reinforce.length > 0) {
+        const warnText = reinforce.map(r => r.name).join(' و ');
+        planItems.push(`انتبه لمواد (${warnText}) لأن الفارق عن حد النجاح بسيط وقابل للتغير في الاختبارات القادمة.`);
+      }
+      if (urgent.length === 0 && reinforce.length === 0) {
+        const strongNames = strong.map(s => s.name).join('، ');
+        planItems.push(`حافظ على تميّزك في (${strongNames || 'المواد المنجزة'}) وثبّت نقاط قوتك.`);
+      }
+
+      container.innerHTML = `
+        <div class="remedial-top">
+          <h4>📋 تقرير التدارك والمتابعة الدراسية</h4>
+          <span class="remedial-badge ${badgeClass}">${badgeText}</span>
+        </div>
+        <div class="remedial-cards">
+          ${cardsHtml}
+        </div>
+        <div class="remedial-plan">
+          <strong>🎯 خطة التدارك المقترحة للطالب (${student.name}):</strong>
+          <ul>
+            ${planItems.map(pt => `<li>${pt}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    function openCertificateModal(student, rankNum, totals) {
+      const rankLabels = {
+        1: 'المركز الأول على الدورة',
+        2: 'المركز الثاني على الدورة',
+        3: 'المركز الثالث على الدورة'
+      };
+
+      document.getElementById('certCenterName').textContent = settings.centerName;
+      document.getElementById('certSessionName').textContent = settings.examSession;
+      document.getElementById('certRankBadge').textContent = rankLabels[rankNum] || `المركز #${rankNum}`;
+      document.getElementById('certStudentName').textContent = student.name;
+      document.getElementById('certExamNum').textContent = student.examNumber;
+      document.getElementById('certTotalScore').textContent = `${totals.totalScore} / ${totals.totalMax}`;
+      document.getElementById('certPercentage').textContent = `${totals.pctNum.toFixed(2)}%`;
+
+      const todayStr = new Date().toLocaleDateString('ar-SY', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+      document.getElementById('certIssueDate').textContent = todayStr;
+
+      document.getElementById('certificateModal').classList.add('open');
+    }
+
+    function closeCertificateModal() {
+      document.getElementById('certificateModal').classList.remove('open');
+      document.body.classList.remove('printing-certificate');
+    }
+
+    function renderLeaderboard() {
+      const container = document.getElementById('rankingsListContainer');
+      if (!container) return;
+
+      if (!students.length) {
+        container.innerHTML = '<p class="helper-text" style="text-align:center;">لا يوجد طلاب لعرض ترتيب الأوائل.</p>';
+        return;
+      }
+
+      const ranked = students
+        .map(st => {
+          const totals = computeTotals(st);
+          return { student: st, ...totals };
+        })
+        .sort((a, b) => {
+          if (b.pctNum !== a.pctNum) return b.pctNum - a.pctNum;
+          return b.totalScore - a.totalScore;
+        });
+
+      container.innerHTML = '';
+      ranked.forEach((entry, idx) => {
+        const rankNum = idx + 1;
+        const topClass = rankNum === 1 ? 'top-1' : rankNum === 2 ? 'top-2' : rankNum === 3 ? 'top-3' : '';
+        const badgeContent = rankNum === 1 ? '🥇 1' : rankNum === 2 ? '🥈 2' : rankNum === 3 ? '🥉 3' : `#${rankNum}`;
+        const certBtnHtml = rankNum <= 3
+          ? `<button type="button" class="cert-issue-btn">🏅 شهادة تكريم</button>`
+          : '';
+
+        const row = document.createElement('div');
+        row.className = `rank-row ${topClass}`;
+        row.title = 'انقر لعرض كشف علامات الطالب';
+        row.innerHTML = `
+          <div class="rank-left">
+            <div class="rank-badge">${badgeContent}</div>
+            <div class="rank-student-info">
+              <strong>${entry.student.name}</strong>
+              <small>الرقم الامتحاني: ${entry.student.examNumber} • ${getGradeLabel(entry.pctNum)}</small>
+            </div>
+          </div>
+          <div class="rank-right">
+            ${certBtnHtml}
+            <span class="rank-score">${entry.totalScore} / ${entry.totalMax}</span>
+            <span class="rank-pct">${entry.pctNum.toFixed(2)}%</span>
+          </div>
+        `;
+
+        if (rankNum <= 3) {
+          const certBtn = row.querySelector('.cert-issue-btn');
+          certBtn.addEventListener('click', e => {
+            e.stopPropagation();
+            openCertificateModal(entry.student, rankNum, entry);
+          });
+        }
+
+        row.addEventListener('click', () => {
+          document.getElementById('examNumberInput').value = entry.student.examNumber;
+          searchByNumber(entry.student.examNumber);
+        });
+
+        container.appendChild(row);
+      });
+    }
+
+    function loadData() {
+      try {
+        const savedStudents = localStorage.getItem(STORAGE_KEY);
+        const parsed = savedStudents ? JSON.parse(savedStudents) : null;
+        students = Array.isArray(parsed) && parsed.length > 0
+          ? parsed
+          : JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+      } catch (e) {
+        students = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+      }
+
+      try {
+        const savedSettings = localStorage.getItem(SETTINGS_KEY);
+        settings = savedSettings ? { ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) } : { ...DEFAULT_SETTINGS };
+      } catch (e) {
+        settings = { ...DEFAULT_SETTINGS };
+      }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
+      } catch (e) {}
+    }
+
+    function saveSettingsToStorage() {
+      try {
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      } catch (e) {}
+    }
+
+    function applySettingsUI() {
+      document.getElementById('centerTitleDisplay').textContent = settings.centerName;
+      document.getElementById('examSessionDisplay').textContent = settings.examSession;
+      document.getElementById('footerCenterName').textContent = settings.centerName;
+      document.getElementById('settingCenterName').value = settings.centerName;
+      document.getElementById('settingExamSession').value = settings.examSession;
+      document.getElementById('settingSheetCsvUrl').value = settings.sheetCsvUrl || '';
+      document.getElementById('sheetSyncStatus').textContent = settings.sheetCsvUrl
+        ? 'الحالة: رابط Google Sheets مضبوط.'
+        : 'الحالة: لم يتم ضبط رابط Google Sheets بعد (يعمل على البيانات الافتراضية المدمجة).';
+    }
+
+    function showAlert(msg, type = 'error') {
+      const box = document.getElementById('alertBox');
+      box.textContent = msg;
+      box.className = 'alert ' + type;
+      box.style.display = 'block';
+    }
+
+    function hideAlert() {
+      document.getElementById('alertBox').style.display = 'none';
+    }
+
+    function getGradeLabel(percentage) {
+      if (percentage >= 90) return 'ممتاز';
+      if (percentage >= 80) return 'جيد جداً';
+      if (percentage >= 70) return 'جيد';
+      if (percentage >= 60) return 'مقبول';
+      if (percentage >= 50) return 'ناجح بالمعدل';
+      return 'دون المعدل';
+    }
+
+    function renderOutcomeBanner(student, pctNum) {
+      const banner = document.getElementById('outcomeBanner');
+      const icon = document.getElementById('bannerIcon');
+      const title = document.getElementById('bannerTitle');
+      const text = document.getElementById('bannerText');
+      const pctFormatted = pctNum.toFixed(2);
+
+      if (pctNum >= 50) {
+        banner.className = 'message-banner congrats';
+        icon.textContent = '💖';
+        title.textContent = `ألف مبروك النجاح بالمعدل يا ${student.name}!`;
+        text.textContent = `معدلك الرائع (${pctFormatted}%) ثمرة تعبك واجتهادك، نفخر بك ونتمنى لك دوام التفوق والنجاح في كل خطوة قادمة.`;
+        triggerSuccessEffect();
+      } else {
+        banner.className = 'message-banner sympathy';
+        icon.textContent = '😔';
+        title.textContent = `لا تيأس يا ${student.name}، كلنا معك`;
+        text.textContent = `معدلك الحالي (${pctFormatted}%) لا يقلل من قدراتك أبداً؛ هذه المذاكرة فرصة لنعرف نقاط الضعف ونقوّيها معاً. خذ نفساً عميقاً والقادم أجمل بإذن الله.`;
+        triggerSadEffect();
+      }
+    }
+
+    function renderStudentResult(student) {
+      document.getElementById('resStudentName').textContent = student.name;
+      document.getElementById('resExamNumber').textContent = student.examNumber;
+      document.getElementById('resGrade').textContent = student.grade || 'التاسع الأساسي';
+
+      const totals = computeTotals(student);
+      const tbody = document.getElementById('marksTableBody');
+      tbody.innerHTML = '';
+
+      SUBJECTS.forEach(sub => {
+        const mark = Number(student.marks[sub.id] ?? 0);
+        const minPass = Math.round(sub.max * sub.passRatio);
+        const passedSub = mark >= minPass;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${sub.name}</strong></td>
+          <td>${sub.max}</td>
+          <td>${minPass} (${Math.round(sub.passRatio * 100)}%)</td>
+          <td class="mark-cell ${passedSub ? 'mark-pass' : 'mark-fail'}">${mark}</td>
+          <td class="${passedSub ? 'sub-status-pass' : 'sub-status-fail'}">${passedSub ? '✅ ناجح' : '❌ راسب'}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const pctNum = totals.pctNum;
+      const percentage = pctNum.toFixed(2);
+      document.getElementById('resTotal').textContent = `${totals.totalScore} / ${totals.totalMax}`;
+      document.getElementById('resPercentage').textContent = `${percentage}%`;
+      document.getElementById('resGradeLabel').textContent = getGradeLabel(pctNum);
+
+      renderRemedialSection(student);
+      renderOutcomeBanner(student, pctNum);
+
+      const card = document.getElementById('resultCard');
+      card.style.display = 'block';
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function searchByNumber(num) {
+      const cleanNum = String(num).trim();
+      if (!cleanNum) return;
+
+      const found = students.find(s => String(s.examNumber).trim() === cleanNum);
+      if (!found) {
+        stopEffect();
+        document.getElementById('resultCard').style.display = 'none';
+        showAlert(`عذراً، لا يوجد طالب مسجل بالرقم الامتحاني (${cleanNum}). تأكد من الرقم وحاول مرة أخرى.`, 'error');
+        return;
+      }
+
+      hideAlert();
+      renderStudentResult(found);
+    }
+
+    function buildSubjectInputs() {
+      const grid = document.getElementById('subjectsInputsGrid');
+      grid.innerHTML = '';
+
+      SUBJECTS.forEach(sub => {
+        const minPass = Math.round(sub.max * sub.passRatio);
+        const wrap = document.createElement('div');
+        wrap.className = 'field';
+        wrap.innerHTML = `
+          <label>${sub.name} (العظمى ${sub.max} | النجاح ${minPass})</label>
+          <input type="number" id="sub_${sub.id}" min="0" max="${sub.max}" step="any" required placeholder="0 - ${sub.max}" />
+        `;
+        grid.appendChild(wrap);
+      });
+    }
+
+    function renderStudentsList() {
+      const container = document.getElementById('studentsListContainer');
+      document.getElementById('studentsCount').textContent = students.length;
+
+      if (!students.length) {
+        container.innerHTML = '<p class="helper-text">لا يوجد طلاب مسجلون حالياً.</p>';
+        if (isLeaderboardUnlocked) renderLeaderboard();
+        return;
+      }
+
+      container.innerHTML = '';
+      students.forEach(st => {
+        const totals = computeTotals(st);
+        const item = document.createElement('div');
+        item.className = 'student-list-item';
+        item.innerHTML = `
+          <div>
+            <strong>${st.examNumber}</strong> — ${st.name}
+            <span class="helper-text" style="margin-right:0.5rem;">(${totals.totalScore}/${totals.totalMax} • ${totals.pctNum.toFixed(2)}%)</span>
+          </div>
+          <div style="display:flex;gap:0.4rem;">
+            <button type="button" class="btn-sm btn-edit" onclick="editStudent('${st.examNumber}')">تعديل</button>
+            <button type="button" class="btn-sm btn-delete" onclick="deleteStudent('${st.examNumber}')">حذف</button>
+          </div>
+        `;
+        container.appendChild(item);
+      });
+
+      if (isLeaderboardUnlocked) {
+        renderLeaderboard();
+      }
+    }
+
+    window.editStudent = function(examNumber) {
+      const st = students.find(s => String(s.examNumber) === String(examNumber));
+      if (!st) return;
+
+      document.getElementById('inpExamNum').value = st.examNumber;
+      document.getElementById('inpStudentName').value = st.name;
+      document.getElementById('inpGrade').value = st.grade || 'التاسع الأساسي';
+
+      SUBJECTS.forEach(sub => {
+        const el = document.getElementById('sub_' + sub.id);
+        if (el) el.value = st.marks[sub.id] ?? 0;
+      });
+
+      document.getElementById('studentForm').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    window.deleteStudent = function(examNumber) {
+      students = students.filter(s => String(s.examNumber) !== String(examNumber));
+      saveData();
+      renderStudentsList();
+    };
+
+    function parseCsvRows(text) {
+      const lines = text
+        .replace(/\r\n/g, '\n')
+        .replace(/\r/g, '\n')
+        .split('\n')
+        .map(l => l.trim())
+        .filter(Boolean);
+
+      if (lines.length < 2) return [];
+
+      const splitLine = line => {
+        const out = [];
+        let cur = '';
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            inQuotes = !inQuotes;
+          } else if (ch === ',' && !inQuotes) {
+            out.push(cur.trim());
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+        out.push(cur.trim());
+        return out;
+      };
+
+      const headers = splitLine(lines[0]).map(h => h.replace(/^"|"$/g, '').trim());
+      const list = [];
+
+      for (let i = 1; i < lines.length; i++) {
+        const cols = splitLine(lines[i]).map(c => c.replace(/^"|"$/g, '').trim());
+        const rowObj = {};
+        headers.forEach((h, idx) => {
+          rowObj[h] = cols[idx] ?? '';
+        });
+
+        const examNumber = String(rowObj.examNumber ?? '').trim();
+        const name = String(rowObj.name ?? '').trim();
+        if (!examNumber || !name) continue;
+
+        const marks = {};
+        SUBJECTS.forEach(sub => {
+          marks[sub.id] = Number(rowObj[sub.id] ?? 0) || 0;
+        });
+
+        list.push({
+          examNumber,
+          name,
+          grade: String(rowObj.grade ?? 'التاسع الأساسي').trim() || 'التاسع الأساسي',
+          marks
+        });
+      }
+
+      return list;
+    }
+
+    function exportCsv() {
+      const headers = ['examNumber', 'name', 'grade', ...SUBJECTS.map(s => s.id)];
+      const lines = [headers.join(',')];
+      students.forEach(st => {
+        const vals = [
+          st.examNumber,
+          st.name,
+          st.grade || 'التاسع الأساسي',
+          ...SUBJECTS.map(s => st.marks[s.id] ?? 0)
+        ].map(v => `"${String(v).replace(/"/g, '""')}"`);
+        lines.push(vals.join(','));
+      });
+
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'students_results.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadTemplateCsv() {
+      const headers = ['examNumber', 'name', 'grade', ...SUBJECTS.map(s => s.id)].join(',');
+      const sample = '10,"اسم الطالب الثلاثي","التاسع الأساسي",520,340,320,480,500';
+      const blob = new Blob(['\uFEFF' + headers + '\n' + sample], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'students_template.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportJson() {
+      const blob = new Blob([JSON.stringify({ settings, students }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'students_backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    async function syncFromGoogleSheets() {
+      const csvUrl = document.getElementById('settingSheetCsvUrl').value.trim();
+      const statusEl = document.getElementById('sheetSyncStatus');
+      if (!csvUrl) {
+        statusEl.textContent = 'الحالة: يرجى إدخال رابط Google Sheets المنشور بصيغة CSV أولاً.';
+        return;
+      }
+
+      statusEl.textContent = 'الحالة: جاري المزامنة مع Google Sheets...';
+      try {
+        const res = await fetch(csvUrl, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const text = await res.text();
+        const imported = parseCsvRows(text);
+        if (!imported.length) throw new Error('EMPTY');
+        students = imported;
+        saveData();
+        renderStudentsList();
+        statusEl.textContent = `الحالة: تمت المزامنة بنجاح (${students.length} طلاب) — ${new Date().toLocaleTimeString('ar-SY')}`;
+      } catch (e) {
+        statusEl.textContent = 'الحالة: تعذر جلب البيانات من Google Sheets. تأكد من نشر الجدول بصيغة CSV ومن فتح الصفحة عبر رابط ويب.';
+        alert('تعذر جلب البيانات من Google Sheets. تأكد من أن الجدول منشور على الويب بصيغة CSV.');
+      }
+    }
+
+    document.getElementById('toggleAdminBtn').addEventListener('click', () => {
+      const panel = document.getElementById('adminPanel');
+      const isOpen = panel.style.display === 'block';
+      if (isOpen) {
+        panel.style.display = 'none';
+        return;
+      }
+
+      if (!isAdminUnlocked) {
+        const requiredPin = String(settings.adminPin || DEFAULT_SETTINGS.adminPin);
+        const entered = prompt('أدخل رمز الدخول الخاص بلوحة الإدارة:');
+        if (entered === null) return;
+        if (String(entered).trim() !== requiredPin) {
+          alert('رمز الإدارة غير صحيح.');
+          return;
+        }
+        isAdminUnlocked = true;
+      }
+
+      panel.style.display = 'block';
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('toggleLeaderboardBtn').addEventListener('click', () => {
+      const card = document.getElementById('leaderboardCard');
+      const btn = document.getElementById('toggleLeaderboardBtn');
+
+      if (!isLeaderboardUnlocked) {
+        const entered = prompt('أدخل كلمة المرور لعرض قائمة الأوائل:');
+        if (entered === null) return;
+        if (entered !== LEADERBOARD_PASS) {
+          showAlert('كلمة المرور الخاصة بقائمة الأوائل غير صحيحة.', 'error');
+          return;
+        }
+        isLeaderboardUnlocked = true;
+        hideAlert();
+        renderLeaderboard();
+        card.style.display = 'block';
+        btn.textContent = '🏆 إخفاء ترتيب الأوائل';
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+      }
+
+      const isVisible = card.style.display === 'block';
+      if (isVisible) {
+        card.style.display = 'none';
+        btn.textContent = '🏆 عرض ترتيب الأوائل';
+      } else {
+        renderLeaderboard();
+        card.style.display = 'block';
+        btn.textContent = '🏆 إخفاء ترتيب الأوائل';
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+
+    document.getElementById('closeCertificateBtn').addEventListener('click', closeCertificateModal);
+
+    document.getElementById('certificateModal').addEventListener('click', e => {
+      if (e.target.id === 'certificateModal') {
+        closeCertificateModal();
+      }
+    });
+
+    document.getElementById('printCertificateBtn').addEventListener('click', () => {
+      document.body.classList.add('printing-certificate');
+      window.print();
+    });
+
+    window.addEventListener('afterprint', () => {
+      document.body.classList.remove('printing-certificate');
+    });
+
+    document.getElementById('searchForm').addEventListener('submit', e => {
+      e.preventDefault();
+      searchByNumber(document.getElementById('examNumberInput').value);
+    });
+
+    document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+      settings = {
+        ...settings,
+        centerName: document.getElementById('settingCenterName').value.trim() || DEFAULT_SETTINGS.centerName,
+        examSession: document.getElementById('settingExamSession').value.trim() || DEFAULT_SETTINGS.examSession,
+        sheetCsvUrl: document.getElementById('settingSheetCsvUrl').value.trim()
+      };
+      saveSettingsToStorage();
+      applySettingsUI();
+      document.getElementById('sheetSyncStatus').textContent = 'الحالة: تم حفظ الإعدادات بنجاح.';
+    });
+
+    document.getElementById('syncSheetBtn').addEventListener('click', syncFromGoogleSheets);
+
+    document.getElementById('studentForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const examNumber = document.getElementById('inpExamNum').value.trim();
+      const name = document.getElementById('inpStudentName').value.trim();
+      const grade = document.getElementById('inpGrade').value.trim() || 'التاسع الأساسي';
+      if (!examNumber || !name) return;
+
+      const marks = {};
+      SUBJECTS.forEach(sub => {
+        const val = Number(document.getElementById('sub_' + sub.id).value ?? 0);
+        marks[sub.id] = Number.isNaN(val) ? 0 : val;
+      });
+
+      const idx = students.findIndex(s => String(s.examNumber) === examNumber);
+      const item = { examNumber, name, grade, marks };
+      if (idx >= 0) {
+        students[idx] = item;
+      } else {
+        students.push(item);
+      }
+
+      saveData();
+      renderStudentsList();
+      document.getElementById('studentForm').reset();
+      document.getElementById('inpGrade').value = 'التاسع الأساسي';
+    });
+
+    document.getElementById('clearFormBtn').addEventListener('click', () => {
+      document.getElementById('studentForm').reset();
+      document.getElementById('inpGrade').value = 'التاسع الأساسي';
+    });
+
+    document.getElementById('resetDataBtn').addEventListener('click', () => {
+      students = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+      saveData();
+      renderStudentsList();
+      document.getElementById('sheetSyncStatus').textContent = 'الحالة: تمت استعادة الطلاب الافتراضيين (9 طلاب).';
+    });
+
+    document.getElementById('downloadCsvTemplateBtn').addEventListener('click', downloadTemplateCsv);
+    document.getElementById('exportCsvBtn').addEventListener('click', exportCsv);
+    document.getElementById('exportJsonBtn').addEventListener('click', exportJson);
+
+    document.getElementById('importCsvInput').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const imported = parseCsvRows(String(ev.target.result || ''));
+        if (imported.length) {
+          students = imported;
+          saveData();
+          renderStudentsList();
+          document.getElementById('sheetSyncStatus').textContent = `الحالة: تم استيراد ${students.length} طالب من ملف CSV.`;
+        } else {
+          alert('تعذر قراءة بيانات طلاب صالحة من ملف CSV.');
+        }
+      };
+      reader.readAsText(file, 'UTF-8');
+      e.target.value = '';
+    });
+
+    loadData();
+    buildSubjectInputs();
+    applySettingsUI();
+    renderStudentsList();
+  </script>
+</body>
+</html>
